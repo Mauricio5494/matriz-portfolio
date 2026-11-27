@@ -396,6 +396,13 @@ h2 {
   opacity: 0.8;
 }
 
+.contacto__qr-instruccion {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  text-align: center;
+}
+
 /* ── Mejor Proyecto ── */
 .mejor-proyecto {
   text-align: center;
@@ -767,6 +774,61 @@ footer {
 #contacto-mensaje-ok {
   margin-top: 0.6rem;
   font-size: 0.9rem;
+}
+
+#contacto-mensaje-error.parpadeando {
+  animation: parpadeo-lento 2.5s infinite ease-in-out;
+}
+
+/* ── Botón de reintentar (aparece solo tras un error) ── */
+.contacto__btn-reintentar {
+  display: none;
+  margin-top: 0.6rem;
+  background: transparent;
+  color: var(--matrix-red);
+  border: 1px solid var(--matrix-red);
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.contacto__btn-reintentar:hover {
+  background: var(--matrix-red);
+  color: #000;
+  border-color: var(--matrix-red);
+}
+
+.contacto__btn-reintentar.visible {
+  display: inline-block;
+}
+
+@keyframes parpadeo-lento {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ── Botón de testeo de error (solo para verificar el flujo de fallo) ── */
+.contacto__btn-testeo {
+  display: inline-block;
+  margin-top: 0.6rem;
+  background: transparent;
+  color: var(--matrix-red);
+  border: 1px dashed var(--matrix-red);
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, border-style 0.2s;
+}
+
+.contacto__btn-testeo:hover {
+  background: var(--matrix-red);
+  color: #000;
+  border-color: var(--matrix-red);
+  border-style: solid;
 }
 
 /* ── Highlight en subtítulo de contacto directo cuando el formulario falla ── */

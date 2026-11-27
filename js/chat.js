@@ -420,12 +420,17 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
     // --- Proyectos (generales) ---
     {
       patrones: [/proyecto|proyectos/i],
-      respuesta: 'Tiene tres proyectos principales: (1) Validador de assets para motor de juegos en Python — valida archivos .inc, .ext, .mdl antes de instalar mods. (2) Analizador de game.log para Proton/Wine — traduce errores del motor a pasos de solución. (3) Panel de administración Full Stack — con autenticación JWT, gestión de usuarios, subida de imágenes y exportación a CSV.',
+      respuesta: 'Tiene cuatro proyectos principales: (1) Validador de assets para motor de juegos en Python — valida archivos .inc, .ext, .mdl antes de instalar mods. (2) Analizador de game.log para Proton/Wine — traduce errores del motor a pasos de solución. (3) Panel de administración Full Stack — con autenticación JWT, gestión de usuarios, subida de imágenes y exportación a CSV. (4) EscanerCSV — app Android para escanear documentos con OCR y exportar a CSV, HTML y XLSX.',
       prioridad: 80,
     },
     {
       patrones: [/validador|assets|motor\s+de\s+juegos|modding|gem\s*2|iron\s*nest|\.inc|\.ext|\.mdl/i],
       respuesta: 'El validador de assets es una herramienta en Python para detectar errores comunes en archivos de motor (.inc, .ext, .mdl) antes de instalar mods en juegos basados en el motor GEM2 / Call to Arms.',
+      prioridad: 78,
+    },
+    {
+      patrones: [/escaner|csv|ocr|android|kotlin|m[oó]vil|celular|exportar/i],
+      respuesta: 'EscanerCSV es una app Android para escanear documentos con OCR (Google ML Kit y Tesseract) y exportar los resultados a CSV, HTML y XLSX. Incluye historial de escaneos y modo sin conexión.',
       prioridad: 78,
     },
     {
@@ -583,7 +588,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
       horario: ['Mi horario de atención es después de la 1 PM, hora de Uruguay (GMT-3), todos los días. Si no respondo en media hora, puede ser que tarde un poco más.'],
       derechos: ['Para derechos completos del código, se requiere un depósito basado en el cálculo de estimación del proyecto (tipo COCOMO). Tras el pago, se entregan los derechos completos al comisionista. Si quieres derechos parciales, entrego el programa pero me quedo con el código fuente.'],
       experiencia: ['Su experiencia abarca scripting en Python, desarrollo web con JavaScript/TypeScript, automatización de pipelines, análisis de game.log para Proton/Wine y herramientas de modding.'],
-      proyectos: ['Tiene tres proyectos principales: (1) Validador de assets para motor de juegos en Python — valida archivos .inc, .ext, .mdl antes de instalar mods. (2) Analizador de game.log para Proton/Wine — traduce errores del motor a pasos de solución. (3) Panel de administración Full Stack — con autenticación JWT, gestión de usuarios, subida de imágenes y exportación a CSV.'],
+      proyectos: ['Tiene cuatro proyectos principales: (1) Validador de assets para motor de juegos en Python — valida archivos .inc, .ext, .mdl antes de instalar mods. (2) Analizador de game.log para Proton/Wine — traduce errores del motor a pasos de solución. (3) Panel de administración Full Stack — con autenticación JWT, gestión de usuarios, subida de imágenes y exportación a CSV. (4) EscanerCSV — app Android para escanear documentos con OCR y exportar a CSV, HTML y XLSX.'],
       habilidades: ['Sus habilidades incluyen: Python, JavaScript, TypeScript, React, HTML5/CSS3, Tailwind CSS, Node.js, Docker, Git, CI/CD básico, SQL, análisis de logs y Blender (Python API).'],
       contacto: ['Podés escribirle a mauriciogorilluberas@gmail.com, visitar su GitHub en github.com/Mauricio5494, o escanear el QR de Telegram en la sección Contacto.'],
       servicios: ['Puedo ayudarte con herramientas de automatización, validadores de assets en general, análisis de logs y proyectos full-stack con HTML, JS y CSS3. Revisa la sección Servicios para ver qué ofrecemos.'],
@@ -602,6 +607,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         'No tengo esa respuesta guardada. Enséñame con "enséñame: pregunta → respuesta" si quieres.',
         'Mmm… no sé qué responder a eso. Prueba con algo sobre proyectos, habilidades o precios.'
       ],
+      escanercsv: ['EscanerCSV es una app Android para escanear documentos con OCR (Google ML Kit y Tesseract) y exportar los resultados a CSV, HTML y XLSX. Incluye historial de escaneos y modo sin conexión.'],
     },
     en: {
       saludo: ['Hello! I am Mauricio\'s chatbot. Ask me about his projects, skills, experience or how to contact him.'],
@@ -613,7 +619,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
       horario: ['My availability is after 1 PM, Uruguay time (GMT-3), every day. If I do not respond within half an hour, it may take a little longer.'],
       derechos: ['For full code rights, a deposit based on project estimation (such as COCOMO: lines of code, team members, and time needed) is required. After payment, full rights are delivered to the client.'],
       experiencia: ['His experience covers Python scripting, web development with JavaScript/TypeScript, automated pipelines, game.log analysis for Proton/Wine and game modding tools.'],
-      proyectos: ['He has three main projects: (1) Game engine asset validator in Python — validates .inc, .ext, .mdl files before installing mods. (2) game.log analyzer for Proton/Wine — translates engine errors into troubleshooting steps. (3) Full Stack admin panel — with JWT authentication, user management, image upload and CSV export.'],
+      proyectos: ['He has four main projects: (1) Game engine asset validator in Python — validates .inc, .ext, .mdl files before installing mods. (2) game.log analyzer for Proton/Wine — translates engine errors into troubleshooting steps. (3) Full Stack admin panel — with JWT authentication, user management, image upload and CSV export. (4) EscanerCSV — Android app to scan documents using OCR and export to CSV, HTML and XLSX.'],
       habilidades: ['His skills include: Python, JavaScript, TypeScript, React, HTML5/CSS3, Tailwind CSS, Node.js, Docker, Git, basic CI/CD, SQL, log analysis and Blender (Python API).'],
       contacto: ['You can write to him at mauriciogorilluberas@gmail.com, visit his GitHub at github.com/Mauricio5494, or scan the Telegram QR code in the Contact section.'],
       servicios: ['I can help with automation tools, game engine asset validators, game.log analysis, full-stack admin panels and more. Check the Services section to see what we offer.'],
@@ -632,6 +638,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         "I don't have that answer saved. Teach me with \"teach me: question → answer\" if you'd like.",
         "Hmm… I don't know what to answer to that. Try something about projects, skills, or prices."
       ],
+      escanercsv: ['EscanerCSV is an Android app to scan documents using OCR (Google ML Kit and Tesseract) and export results to CSV, HTML and XLSX. Includes scan history and offline mode.'],
     },
     ru: {
       saludo: ['Привет! Я чат-бот Маурисио. Спросите о его проектах, навыках, опыте или как с ним связаться.'],
@@ -643,7 +650,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
       horario: ['Моё время работы — после 13:00 по uruguaysкому времени (GMT-3), каждый день. Если не отвечаю в течение получаса, может потребоваться подождать чуть дольше.'],
       derechos: ['За полные права на код требуется депозит на основе оценки проекта (по типу COCOMO). После оплаты полные права передаются заказчику. Если нужны частичные права, я передаю программу, но оставляю исходный код у себя.'],
       experiencia: ['Его опыт включает скрипты на Python, веб-разработку на JavaScript/TypeScript, автоматизацию конвейеров, анализ game.log для Proton/Wine и инструменты моддинга.'],
-      proyectos: ['У него три основных проекта: (1) Валидатор ассетов для игрового движка на Python. (2) Анализатор game.log для Proton/Wine. (3) Полноценная панель администрирования на React и Node.js.'],
+      proyectos: ['У него четыре основных проекта: (1) Валидатор ассетов для игрового движка на Python. (2) Анализатор game.log для Proton/Wine. (3) Полноценная панель администрирования на React и Node.js. (4) EscanerCSV — приложение для Android для сканирования документов с помощью OCR и экспорта в CSV, HTML и XLSX.'],
       habilidades: ['Его навыки включают: Python, JavaScript, TypeScript, React, HTML5/CSS3, Tailwind CSS, Node.js, Docker, Git, базовый CI/CD, SQL, анализ логов и Blender (Python API).'],
       contacto: ['Свяжитесь с ним по mauriciogorilluberas@gmail.com, посетите его GitHub github.com/Mauricio5494 или отсканируйте QR-код Telegram в разделе Контакты.'],
       servicios: ['Я могу помочь с инструментами автоматизации, валидаторами ассетов для игровых движков, анализом game.log, полноценными панелями администрирования и многим другим. Ознакомьтесь с разделом Сервисы.'],
@@ -662,6 +669,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         'Я не сохранил этот ответ. Научите меня с помощью "научи меня: вопрос → ответ", если хотите.',
         'Хм… не знаю, что на это ответить. Попробуйте спросить о проектах, навыках или ценах.'
       ],
+      escanercsv: ['EscanerCSV — приложение для Android для сканирования документов с помощью OCR (Google ML Kit и Tesseract) и экспорта результатов в CSV, HTML и XLSX. Включает историю сканирований и офлайн-режим.'],
     },
     hi: {
       saludo: ['नमस्ते! मैं मॉरिसियो का चैटबॉट हूँ। उनके प्रोजेक्ट्स, स्किल्स, अनुभव या संपर्क के बारे में पूछें।'],
@@ -673,7 +681,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
       horario: ['मेरी उपलब्धता उरुग्वे समय (GMT-3) के बाद दोपहर 1 बजे से है, हर दिन। अगर मैं आधे घंटे में जवाब नहीं देता, तो थोड़ा अधिक समय लग सकता है।'],
       derechos: ['कोड के पूर्ण अधिकारों के लिए, प्रोजेक्ट अनुमान (जैसे COCOMO) के आधार पर डिपॉज़िट की आवश्यकता है। भुगतान के बाद, क्लाइंट को पूर्ण अधिकार हस्तांतरित किए जाते हैं। अगर आप आंशिक अधिकार चाहते हैं, तो मैं प्रोग्राम डिलीवर करता हूँ लेकिन सोर्स कोड अपने पास रखता हूँ।'],
       experiencia: ['उनका अनुभव पायथन स्क्रिप्टिंग, जावास्क्रिप्ट/टाइपस्क्रिप्ट के साथ वेब विकास, स्वचालित पाइपलाइन्स, प्रोटॉन/वाइन के लिए गेम.लॉग विश्लेषण और मोडिंग टूल्स को कवर करता है।'],
-      proyectos: ['उनके तीन मुख्य प्रोजेक्ट्स हैं: (1) गेम इंजन के लिए एसेट वैलिडेटर पायथन में। (2) प्रोटॉन/वाइन के लिए गेम.लॉग विश्लेषक। (3) फुल स्टैक एडमिन पैनल रिएक्ट और नोड.जेएस में।'],
+      proyectos: ['उनके चार मुख्य प्रोजेक्ट्स हैं: (1) गेम इंजन के लिए एसेट वैलिडेटर पायथन में। (2) प्रोटॉन/वाइन के लिए गेम.लॉग विश्लेषक। (3) फुल स्टैक एडमिन पैनल रिएक्ट और नोड.जेएस में। (4) EscanerCSV — एंड्रॉइड ऐप जो दस्तावेज़ों को OCR से स्कैन करता है और उन्हें CSV, HTML और XLSX में एक्सपोर्ट करता है।'],
       habilidades: ['उनके स्किल्स में शामिल हैं: पायथन, जावास्क्रिप्ट, टाइपस्क्रिप्ट, रिएक्ट, HTML5/CSS3, टेलविंड CSS, नोड.जेएस, डॉकर, गिट, बेसिक CI/CD, SQL, लॉग विश्लेषण और ब्लेंडर (पायथन API)।'],
       contacto: ['उनसे mauriciogorilluberas@gmail.com पर संपर्क करें, उनका गिटहब github.com/Mauricio5494 पर जाएँ, या संपर्क अनुभाग में टेलीग्राम QR कोड स्कैन करें।'],
       servicios: ['मैं ऑटोमेशन टूल्स, गेम इंजन एसेट वैलिडेटर, गेम.लॉग विश्लेषण, फुल स्टैक एडमिन पैनल और बहुत कुछ में आपकी मदद कर सकता हूँ। सेवा सेक्शन देखें।'],
@@ -692,6 +700,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         'मेरे पास यह जवाब सेव नहीं है। अगर चाहें तो "सिखाओ: प्रश्न → उत्तर" कमांड से मुझे सिखाएं।',
         'हम्म… मैं नहीं जानता इसका क्या जवाब दूँ। प्रोजेक्ट्स, स्किल्स या कीमत के बारे में पूछने की कोशिश करें।'
       ],
+      escanercsv: ['EscanerCSV एक एंड्रॉइड ऐप है जो OCR (Google ML Kit और Tesseract) का उपयोग करके दस्तावेज़ों को स्कैन करता है और परिणामों को CSV, HTML और XLSX में एक्सपोर्ट करता है। इसमें स्कैन इतिहास और ऑफलाइन मोड शामिल है।'],
     },
   };
 
@@ -732,6 +741,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         { patrones: [/qui[eé]n\s+es|sobre\s+mí|sobre\s+mauricio|perfil|qui[eé]n\s+es\s+mauricio/i], intent: 'sobre_mi' },
         { patrones: [/experiencia|trayectoria|historia|background/i], intent: 'experiencia' },
         { patrones: [/mejor proyecto|proyecto principal|destacado|featured/i], intent: 'mejor-proyecto' },
+        { patrones: [/escaner|csv|ocr|android|kotlin|m[oó]vil|celular|exportar/i], intent: 'escanercsv' },
         { patrones: [/proyecto|proyectos/i], intent: 'proyectos' },
         { patrones: [/habilidad|skill|tecnolog[ií]a|tecnolog[ií]as|stack|qu[eé]\s+sabe/i], intent: 'habilidades' },
         { patrones: [/contacto|email|correo|escribir|mail|escr[ií]beme/i], intent: 'contacto' },
@@ -750,6 +760,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         { patrones: [/who is|about mauricio|profile|tell me about/i], intent: 'sobre_mi' },
         { patrones: [/experience|background|career/i], intent: 'experiencia' },
         { patrones: [/best project|main project|featured|highlight/i], intent: 'mejor-proyecto' },
+        { patrones: [/escaner|csv|ocr|android|kotlin|mobile|cell|export/i], intent: 'escanercsv' },
         { patrones: [/project|projects/i], intent: 'proyectos' },
         { patrones: [/skill|skills|technology|technologies|stack|what does he know/i], intent: 'habilidades' },
         { patrones: [/contact|email|write to|mail|reach/i], intent: 'contacto' },
@@ -768,6 +779,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         { patrones: [/кто такой|о Маурисио|профиль|расскажи о/i], intent: 'sobre_mi' },
         { patrones: [/опыт|предыстория|карьера/i], intent: 'experiencia' },
         { patrones: [/лучший проект|главный проект|избранный/i], intent: 'mejor-proyecto' },
+        { patrones: [/сканер|csv|ocr|android|kotlin|мобиль|экспорт/i], intent: 'escanercsv' },
         { patrones: [/проект|проекты/i], intent: 'proyectos' },
         { patrones: [/навык|навыки|технология|технологии|стек/i], intent: 'habilidades' },
         { patrones: [/контакт|почте|написать|связаться/i], intent: 'contacto' },
@@ -786,6 +798,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
         { patrones: [/मॉरिसियो कौन है|मॉरिसियो के बारे में|प्रोफाइल/i], intent: 'sobre_mi' },
         { patrones: [/अनुभव|पृष्ठभूमि|करियर/i], intent: 'experiencia' },
         { patrones: [/सर्वश्रेष्ठ परियोजना|मुख्य परियोजना/i], intent: 'mejor-proyecto' },
+        { patrones: [/स्कैनर|csv|ocr|एंड्रॉइड|कोटलिन|मोबाइल|एक्सपोर्ट/i], intent: 'escanercsv' },
         { patrones: [/प्रोजेक्ट|प्रोजेक्ट्स/i], intent: 'proyectos' },
         { patrones: [/स्किल|स्किल्स|तकनीक|तकनीकें/i], intent: 'habilidades' },
         { patrones: [/संपर्क|ईमेल|लिखें|मेल/i], intent: 'contacto' },
@@ -813,6 +826,7 @@ let accionPostRespuesta = null; // { tipo: 'scroll', target: 'id-seccion' } | nu
             sobre_mi: 'sobre-mi',
             habilidades: 'habilidades',
             proyectos: 'proyectos',
+            escanercsv: 'proyectos',
             servicios: 'servicios',
             contacto: 'contacto',
             'mejor-proyecto': 'mejor-proyecto',

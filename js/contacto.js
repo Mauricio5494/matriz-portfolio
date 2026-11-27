@@ -7,32 +7,55 @@
   var mensajeOk = document.getElementById('contacto-mensaje-ok');
   var mensajeError = document.getElementById('contacto-mensaje-error');
   var btn = form ? form.querySelector('button[type="submit"]') : null;
+  var btnReintentar = document.getElementById('btn-reintentar-contacto');
   var inputs = form ? form.querySelectorAll('input, textarea') : [];
+  var subtituloDirecto = document.querySelector('h3[data-i18n="contacto.directo"]');
 
   if (!form) return;
 
-  var subtituloDirecto = document.querySelector('h3[data-i18n="contacto.directo"]');
+  function restaurarEstado() {
+    btn.disabled = false;
+    btn.textContent = 'Enviar mensaje';
+    btnReintentar.classList.remove('visible');
+    mensajeOk.style.display = 'none';
+    mensajeError.style.display = 'none';
+    mensajeError.classList.remove('parpadeando');
+    inputs.forEach(function(input) {
+      input.disabled = false;
+    });
+    if (subtituloDirecto) {
+      subtituloDirecto.classList.remove('contacto--error-highlight');
+    }
+  }
 
   function bloquearFormulario() {
-    btn.textContent = 'Formulario agotado';
     btn.disabled = true;
+    btn.textContent = 'Formulario agotado';
+    btnReintentar.classList.add('visible');
     inputs.forEach(function(input) {
       input.disabled = true;
     });
     mensajeOk.style.display = 'none';
     mensajeError.style.display = 'block';
+    mensajeError.classList.add('parpadeando');
     if (subtituloDirecto) {
       subtituloDirecto.classList.add('contacto--error-highlight');
     }
   }
 
+  btnReintentar.addEventListener('click', function() {
+    restaurarEstado();
+  });
+
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    btn.textContent = 'Enviando…';
     btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    btnReintentar.classList.remove('visible');
     mensajeOk.style.display = 'none';
     mensajeError.style.display = 'none';
+    mensajeError.classList.remove('parpadeando');
 
     fetch(form.action, {
       method: form.method,
@@ -49,9 +72,7 @@
       mensajeOk.textContent = 'Mensaje enviado. Gracias por escribirme.';
       mensajeOk.style.display = 'block';
       setTimeout(function() {
-        btn.textContent = 'Enviar mensaje';
-        btn.disabled = false;
-        mensajeOk.style.display = 'none';
+        restaurarEstado();
       }, 4000);
     }).catch(function() {
       bloquearFormulario();
